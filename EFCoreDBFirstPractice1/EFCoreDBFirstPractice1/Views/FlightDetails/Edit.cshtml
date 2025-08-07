@@ -1,0 +1,54 @@
+﻿@model EFCoreDBFirstPractice1.Model.FlightDetail
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>FlightDetail</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="FlightId" />
+            <div class="form-group">
+                <label asp-for="FlightName" class="control-label"></label>
+                <input asp-for="FlightName" class="form-control" />
+                <span asp-validation-for="FlightName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlightSource" class="control-label"></label>
+                <input asp-for="FlightSource" class="form-control" />
+                <span asp-validation-for="FlightSource" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlightDestination" class="control-label"></label>
+                <input asp-for="FlightDestination" class="form-control" />
+                <span asp-validation-for="FlightDestination" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlightDate" class="control-label"></label>
+                <input asp-for="FlightDate" class="form-control" />
+                <span asp-validation-for="FlightDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlightSeat" class="control-label"></label>
+                <input asp-for="FlightSeat" class="form-control" />
+                <span asp-validation-for="FlightSeat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

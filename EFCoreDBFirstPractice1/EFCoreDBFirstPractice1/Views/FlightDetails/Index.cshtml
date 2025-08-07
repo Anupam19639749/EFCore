@@ -1,0 +1,44 @@
+﻿@model IEnumerable<EFCoreDBFirstPractice1.Model.FlightDetail>
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-warning">Flight Details</h1>
+        <a class="btn btn-warning fw-semibold px-4" asp-action="Create">+ Create New</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.FlightName)</th>
+                    <th>@Html.DisplayNameFor(model => model.FlightSource)</th>
+                    <th>@Html.DisplayNameFor(model => model.FlightDestination)</th>
+                    <th>@Html.DisplayNameFor(model => model.FlightDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.FlightSeat)</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.FlightName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FlightSource)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FlightDestination)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FlightDate)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FlightSeat)</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-primary me-2" asp-action="Edit" asp-route-id="@item.FlightId">Edit</a>
+                            <a class="btn btn-sm btn-info text-white me-2" asp-action="Details" asp-route-id="@item.FlightId">Details</a>
+                            <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.FlightId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

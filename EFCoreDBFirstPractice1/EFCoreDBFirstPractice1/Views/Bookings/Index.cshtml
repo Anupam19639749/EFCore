@@ -1,0 +1,40 @@
+﻿@model IEnumerable<EFCoreDBFirstPractice1.Model.Booking>
+
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-warning">Bookings</h1>
+        <a class="btn btn-warning fw-semibold px-4" asp-action="Create">+ Create New</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.BookingDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.Amount)</th>
+                    <th>@Html.DisplayNameFor(model => model.Flight)</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.BookingDate)</td>
+                        <td>₹@Html.DisplayFor(modelItem => item.Amount)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Flight.FlightId)</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-primary me-2" asp-action="Edit" asp-route-id="@item.BookingId">Edit</a>
+                            <a class="btn btn-sm btn-info text-white me-2" asp-action="Details" asp-route-id="@item.BookingId">Details</a>
+                            <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

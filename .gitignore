@@ -1,0 +1,23 @@
+## Ignore Visual Studio temporary files, build results, and user-specific files
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+[Oo]bj/
+[Bb]in/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+*.dbmdl
+*.vcxproj.user
+*.csproj.user
+*.vsp
+*.psess
+*.pidb
+*.svclog
+TestResults/
+.vscode/
